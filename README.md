@@ -1,64 +1,60 @@
-# Portfolio
+# Ismail Elhassouni — Portfolio
 
-A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS.
+Personal software engineering portfolio built with React 19, TypeScript, and Vite.
 
-## 🌐 Live Demo
+**Live site:** [ismailelhassouni.github.io/portfolio](https://IsmailElhassouni.github.io/portfolio)
 
-Visit the live portfolio: [https://IsmailElhassouni.github.io/portfolio](https://IsmailElhassouni.github.io/portfolio)
+## Project Structure
 
-## 🚀 Features
+```text
+.
+├── .github/workflows/deploy-pages.yml  # Automated GitHub Pages deployment
+├── public/
+│   └── favicon.svg
+├── src/
+│   ├── components/                     # Shared UI & navigation components
+│   │   ├── MobileMenu.tsx
+│   │   ├── NavBar.tsx
+│   │   └── ScrollReveal.tsx
+│   ├── data/
+│   │   └── portfolio.ts                # Projects, skills, experience, education & links
+│   ├── sections/                       # Page sections
+│   │   ├── Hero.tsx
+│   │   ├── Projects.tsx
+│   │   ├── About.tsx
+│   │   └── Contact.tsx
+│   ├── App.tsx
+│   ├── index.css                       # Design tokens, light/dark themes & styles
+│   └── main.tsx
+├── .env.example
+├── index.html
+├── package.json
+└── vite.config.ts
+```
 
-- Responsive design
-- Modern UI with Tailwind CSS
-- TypeScript for type safety
-- Smooth animations and transitions
-- Contact form integration
-- Featured projects showcase
-
-## 🛠️ Built With
-
-- React 19
-- TypeScript
-- Tailwind CSS
-- Vite
-- GitHub Pages
-
-## 📦 Installation
+## Local Development
 
 ```bash
-# Clone the repository
 git clone https://github.com/IsmailElhassouni/portfolio.git
-
-# Navigate to project directory
-cd portfolio/portfolio
-
-# Install dependencies
+cd portfolio
 npm install
-
-# Start development server
 npm run dev
 ```
-it require .env file with the following content from emailjs:
-```
-VITE_serviceid
-VITE_tempid
-VITE_pubKey
-```
-## 🚀 Deployment
 
-```bash
-# Build and deploy to GitHub Pages
-npm run deploy
+### Environment Variables
+
+Copy `.env.example` to `.env` and fill in your EmailJS credentials for the contact form:
+
+```env
+VITE_serviceid=your_emailjs_service_id
+VITE_tempid=your_emailjs_template_id
+VITE_pubKey=your_emailjs_public_key
 ```
 
-## 📂 Project Structure
+## Scripts
 
-```
-portfolio/
-├── portfolio/          # Main React application
-│   ├── src/
-│   ├── public/
-│   └── package.json
-├── package.json        # Root dependencies
-└── README.md
-```
+- `npm run dev` — Start local development server
+- `npm run build` — Type-check and build production bundle to `dist/`
+- `npm run lint` — Run ESLint
+- `npm run preview` — Preview production build locally
+- `npm run deploy` — Build and deploy to `gh-pages`
