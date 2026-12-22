@@ -1,35 +1,82 @@
 import { FC } from "react";
+
 interface MobileProps {
-    menu: boolean;
-    setmenu: (value: boolean) => void;
-  }
-  
-  export const Mobile: FC<MobileProps> = ({ menu, setmenu }) => {
-    return(
-<div className={`fixed top-0 left-0 w-full bg-[rgba(10,10,10,0.8)] z-40 flex flex-col items-center justify-center transition-all duration-300 ease-in-out
-    ${menu ? "h-screen opacity-100 pointer-events-auto" : "h-0 opacity-0 pointer-events-none"}`}>
+  menu: boolean;
+  setmenu: (value: boolean) => void;
+}
 
+const MOBILE_LINKS = [
+  { index: "01", href: "#home", label: "Index" },
+  { index: "02", href: "#Projects", label: "Selected Work" },
+  { index: "03", href: "#about", label: "About & Experience" },
+  { index: "04", href: "#Contact", label: "Contact" },
+];
 
-
-        <button aria-label="Close Menu" onClick={() => setmenu(false)} className="absolute top-5 right-5 text-white text-3xl focus:outline-none cursor-pointer">
-            &times;
+export const Mobile: FC<MobileProps> = ({ menu, setmenu }) => {
+  return (
+    <div
+      className={`mobile-drawer ${menu ? "open" : "closed"}`}
+      aria-hidden={!menu}
+    >
+      <div className="flex items-center justify-between">
+        <span className="eyebrow">Navigation</span>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setmenu(false)}
+          className="icon-btn"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
         </button>
-        <a onClick={() => setmenu(false)} href="#home"
-            className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menu ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} `}>
-            Home
-            </a>
-            <a onClick={() => setmenu(false)} href="#about"
-            className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menu ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} `}>
-            About
-            </a>
-            <a onClick={() => setmenu(false)} href="#Projects"
-            className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menu ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} `}>
-            Projects
-            </a>
-            <a onClick={() => setmenu(false)} href="#Contact"
-            className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menu ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"} `}>
-            Contact
-            </a>
-    </div>
+      </div>
 
-    );}
+      <nav aria-label="Mobile navigation" className="flex flex-col gap-5 my-auto">
+        {MOBILE_LINKS.map((item, idx) => (
+          <a
+            key={item.href}
+            href={item.href}
+            onClick={() => setmenu(false)}
+            style={{
+              transitionDelay: menu ? `${idx * 45}ms` : "0ms",
+              color: "var(--ink)",
+            }}
+            className={`group flex items-baseline gap-4 py-1 text-decoration-none transition-all duration-300 ${
+              menu ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            }`}
+          >
+            <span className="eyebrow">{item.index}</span>
+            <span className="font-serif-display text-4xl tracking-tight">
+              {item.label}
+            </span>
+          </a>
+        ))}
+      </nav>
+
+      <div
+        className="pt-6 flex items-center justify-between"
+        style={{ borderTop: "1px solid var(--border)" }}
+      >
+        <a
+          href="https://github.com/IsmailElhassouni"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+        >
+          GitHub ↗
+        </a>
+        <a
+          href="https://www.linkedin.com/in/ismail-elhassouni-07312a352/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-link"
+        >
+          LinkedIn ↗
+        </a>
+      </div>
+    </div>
+  );
+};
